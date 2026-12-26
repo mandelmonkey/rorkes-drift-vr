@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#261b1b" />
+    <title>Rorke’s Drift</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23951c0c' stroke='%23d79e4b' d='M1 1h30v30H1z'/%3E%3Ctext x='5' y='25' font-family='Georgia' font-weight='bold' font-size='26' fill='%23ffda85'%3ER%3C/text%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-B4jsN7pR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DqAo717T.css">
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M3 9h4l6-5v16l-6-5H3Z" />
+        <path d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+      </symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 9l5 6m0-6-5 6" /></symbol>
+      <symbol id="cc" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="3" />
+        <path d="M10 10a2.6 2.6 0 1 0 0 4M18 10a2.6 2.6 0 1 0 0 4" />
+      </symbol>
+      <symbol id="headset" viewBox="0 0 28 24">
+        <path d="M3.5 7 5 4h18l1.5 3M5 7h18q3 0 3 3v7q0 2-2 2h-5c-2 0-2-4-5-4s-3 4-5 4H4q-2 0-2-2v-7q0-3 3-3Z" />
+        <path d="M6 11v3m16-3v3" />
+      </symbol>
+      <symbol id="keys" viewBox="0 0 24 24">
+        <rect x="1" y="5" width="22" height="14" rx="2" />
+        <path d="M5 9h.3M9.5 9h.3M14 9h.3M18.5 9h.3M5 12h.3M9.5 12h.3M14 12h.3M18.5 12h.3M8 15.5h8" />
+      </symbol>
+      <symbol id="pauseicon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12" /></symbol>
+      <symbol id="loadicon" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6m1-12v6h-6" /></symbol>
+      <symbol id="sackicon" viewBox="0 0 24 24">
+        <path d="M4 12q-3-6 2-6h5q3 0 2 6m1-4q6-3 6 2v2m-9 6H3q-3-1 0-6h17q5 6 0 6h-9l1-6" />
+      </symbol>
+      <symbol id="fireicon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5 2 22 12 5 22Z" />
+      </symbol>
+    </svg>
+    <main id="game" data-stage="loading">
+      <canvas id="field" aria-label="Rorke’s Drift, first-person barricade defence"></canvas>
+      <div id="shade"></div>
+      <div id="damage"></div>
+      <div id="home" hidden>
+        <h1 aria-label="Rorke’s Drift">
+          <span class="date decorated">Natal <i></i> 22 January 1879</span>
+          <canvas id="lettering"></canvas>
+        </h1>
+        <button
+          id="dispatch"
+          title="Read Lord Chelmsford’s dispatch"
+          aria-label="Read Lord Chelmsford’s dispatch"
+        ></button>
+        <div class="actions">
+          <div class="buttons">
+            <button class="btn primary" id="begin">
+              <svg><use href="#triangle" /></svg>Begin
+            </button>
+            <button class="btn" id="vr">
+              <svg><use href="#headset" /></svg>Enter VR
+            </button>
+          </div>
+          <button class="small" id="guide">
+            <svg><use href="#keys" /></svg>Controls
+          </button>
+        </div>
+      </div>
+      <div id="utilities" hidden>
+        <button id="sound" class="round" aria-label="Mute audio" title="Mute audio (M)" aria-pressed="false">
+          <svg><use href="#speaker" /></svg>
+        </button>
+        <button id="captions" class="round" aria-label="Subtitles" title="Subtitles (C)" aria-pressed="true">
+          <svg><use href="#cc" /></svg>
+        </button>
+        <button id="pause" class="round" aria-label="Pause" title="Pause (P)" hidden>
+          <svg><use href="#pauseicon" /></svg>
+        </button>
+      </div>
+      <button id="skip" class="small" hidden>
+        Skip intro <svg><use href="#triangle" /></svg>
+      </button>
+      <div id="hud" hidden>
+        <section id="wave">
+          <span id="number"></span><strong id="period"></strong><small id="remaining"></small>
+        </section>
+        <div id="crosshair"><i></i></div>
+        <div class="flank" id="west" hidden aria-label="Attack on the left">‹</div>
+        <div class="flank" id="east" hidden aria-label="Attack on the right">›</div>
+        <div id="order"></div>
+        <section id="wall">
+          <span
+            ><svg><use href="#sackicon" /></svg>Barricade <b id="health"></b
+          ></span>
+          <div id="integrity"><i></i><i></i><i></i><i></i><i></i></div>
+          <small id="patch"></small>
+        </section>
+        <section id="rifle">
+          <span>Martini-Henry</span>
+          <div><small id="state"></small><strong id="ammo"></strong><i></i></div>
+        </section>
+        <div id="touch">
+          <button id="left" aria-label="Step left">‹</button><button id="right" aria-label="Step right">›</button>
+          <button id="repair">
+            <svg><use href="#sackicon" /></svg>Repair
+          </button>
+          <button id="reload">
+            <svg><use href="#loadicon" /></svg>Reload
+          </button>
+          <button id="fire">
+            <svg><use href="#fireicon" /></svg>Fire
+          </button>
+        </div>
+      </div>
+      <div id="subtitle" role="status" hidden><b></b><span></span></div>
+      <div id="overlay" hidden>
+        <section id="card" role="dialog" aria-modal="true" aria-labelledby="heading">
+          <div id="kicker" class="decorated"></div>
+          <h2 id="heading"></h2>
+          <div id="copy"></div>
+          <button id="accept" class="btn primary"></button>
+          <button id="back" class="small">Main menu</button>
+        </section>
+      </div>
+      <div id="loading" class="decorated">Rorke’s Drift</div>
+    </main>
+  </body>
+</html>
