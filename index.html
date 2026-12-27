@@ -12,8 +12,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23951c0c' stroke='%23d79e4b' d='M1 1h30v30H1z'/%3E%3Ctext x='5' y='25' font-family='Georgia' font-weight='bold' font-size='26' fill='%23ffda85'%3ER%3C/text%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-CCC4EI94.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-aIq2mc-f.css">
+    <script type="module" crossorigin src="./assets/index-CqFO4bEv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C22KhwHS.css">
   </head>
   <body>
     <svg
@@ -130,7 +130,7 @@
           aria-pressed="false"
           title="Unlimited ammunition and rapid fire (K)"
         >
-          Kids’ Mode
+          <span>Kids<span class="mode">’ Mode</span></span>
         </button>
         <button id="sound" class="round" aria-label="Mute audio" title="Mute audio (M)" aria-pressed="false">
           <svg><use href="#speaker" /></svg>
@@ -146,64 +146,98 @@
         Skip intro <svg><use href="#triangle" /></svg>
       </button>
       <div id="hud" hidden>
-        <section id="wave">
-          <span id="number"></span><strong id="period"></strong><small id="remaining"></small>
-          <small id="defenders" role="status"></small>
-          <small id="birds" hidden></small>
-        </section>
+        <div id="status" role="group" aria-label="Battle status">
+          <section id="wall">
+            <div id="vitals" title="Player HP">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path fill="currentColor" stroke="none" d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6Z" />
+              </svg>
+              <span class="label">HP</span>
+              <b id="hp"><span id="hpValue"></span><span class="limit"> / 100</span></b>
+              <div id="hpBar" class="gauge"><i></i></div>
+            </div>
+            <div id="barricade" title="Barricade integrity">
+              <svg aria-hidden="true"><use href="#sackicon" /></svg>
+              <span class="label">Wall</span><b id="health"></b>
+              <div id="integrity"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <small id="patch"></small>
+          </section>
+          <div title="Defenders alive">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.6" />
+              <path d="M2 20v-2a7 5 0 0 1 14 0v2ZM16 5a3.4 3.4 0 0 1 0 6.5M18 14q4 1 4 6h-3" />
+            </svg>
+            <span id="defenders" role="status"><span class="label">Defenders  </span><b id="alive"></b></span>
+          </div>
+          <section id="wave">
+            <div id="number" title="Wave">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 21V3m0 1c6-4 8 4 15 0v10c-7 4-9-4-15 0" />
+              </svg>
+              <span class="label">Wave</span><b id="waveValue"></b>
+            </div>
+            <strong id="period"></strong>
+            <span id="remaining"></span>
+          </section>
+          <div id="birds" title="Birds hit" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 7q8 1 11 8Q15 7 23 7q-7 3-11 11Q8 10 1 7Z" />
+            </svg>
+            <span class="label">Birds</span><b id="birdCount"></b>
+          </div>
+          <div id="points" title="Score">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="m12 2 2.9 6.5 7.1.8-5.3 4.9L18 21l-6-3.4L6 21l1.3-6.8L2 9.3l7.1-.8Z" />
+            </svg>
+            <span class="label">Score</span><b id="score"></b>
+          </div>
+          <section id="rifle" title="Martini-Henry">
+            <i></i><small id="state"></small><strong id="ammo"></strong>
+          </section>
+        </div>
         <div id="crosshair"><i></i></div>
         <div class="flank" id="west" hidden aria-label="Attack on the left">‹</div>
         <div class="flank" id="east" hidden aria-label="Attack on the right">›</div>
-        <div id="order" role="status"></div>
-        <div id="tunic" hidden>
-          <span role="alert">Your tunic button came undone!</span>
-          <button id="fasten">BUTTON TUNIC [B]</button>
+        <div id="notices">
+          <div id="tunic" hidden>
+            <button id="fasten" aria-label="Fasten tunic">
+              <span role="alert">Tunic undone</span>Fasten <kbd>B</kbd>
+            </button>
+          </div>
+          <div id="order" role="status"></div>
         </div>
-        <div id="sip" hidden aria-label="Sipping army tea" role="status">
-          <i></i><i></i><i></i>
-          <svg aria-hidden="true"><use href="#mug" /></svg>
-        </div>
-        <section id="wall">
-          <span id="vitals"
-            ><svg viewBox="0 0 20 20">
-              <path fill="currentColor" stroke="none" d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6Z" /></svg
-            >Player HP <b id="hp"></b
-          ></span>
-          <div id="hpBar" class="gauge"><i></i></div>
-          <span
-            ><svg><use href="#sackicon" /></svg>Barricade <b id="health"></b
-          ></span>
-          <div id="integrity"><i></i><i></i><i></i><i></i><i></i></div>
-          <small id="patch"></small>
-        </section>
-        <div id="powers">
-          <button id="tea" title="Tea Time · Restore 40 HP (T)">
-            <svg aria-hidden="true"><use href="#mug" /></svg>
-            <span>Tea Time <b id="teaLevel"></b></span>
-            <span class="gauge"><i></i></span><kbd>T</kbd>
-          </button>
-          <button id="valour" title="Victoria Cross · Slow time for 6 seconds (V)">
-            <svg aria-hidden="true"><use href="#medal" /></svg>
-            <span>Valour <b id="valourLevel"></b></span>
-            <span class="gauge"><i></i></span><kbd>V</kbd>
-          </button>
-        </div>
-        <section id="rifle">
-          <span>Martini-Henry</span>
-          <div><small id="state"></small><strong id="ammo"></strong><i></i></div>
-        </section>
-        <div id="touch">
-          <button id="left" aria-label="Step left">‹</button
-          ><button id="right" aria-label="Step right">›</button>
-          <button id="repair">
-            <svg><use href="#sackicon" /></svg>Repair
-          </button>
-          <button id="reload">
-            <svg><use href="#loadicon" /></svg>Reload
-          </button>
-          <button id="fire">
-            <svg><use href="#fireicon" /></svg>Fire
-          </button>
+        <div id="controls">
+          <div id="powers">
+            <button id="tea" title="Tea Time · Restore 40 HP (T)">
+              <svg aria-hidden="true"><use href="#mug" /></svg>
+              <span class="ability">Tea Time</span><b id="teaLevel"></b>
+              <span class="gauge"><i></i></span><kbd>T</kbd>
+              <span id="sip" role="status" hidden>Sipping</span>
+            </button>
+            <button id="valour" title="Victoria Cross · Slow time for 6 seconds (V)">
+              <svg aria-hidden="true"><use href="#medal" /></svg>
+              <span class="ability">Valour</span><b id="valourLevel"></b>
+              <span class="gauge"><i></i></span><kbd>V</kbd>
+            </button>
+          </div>
+          <div id="touch">
+            <div id="steps">
+              <button id="left" aria-label="Step left">‹</button>
+              <button id="right" aria-label="Step right">›</button>
+            </div>
+            <div id="actions">
+              <button id="repair">
+                <svg><use href="#sackicon" /></svg>Repair
+              </button>
+              <button id="reload">
+                <svg><use href="#loadicon" /></svg>Reload
+              </button>
+              <button id="fire">
+                <svg><use href="#fireicon" /></svg>Fire
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <div id="subtitle" role="status" hidden><b></b><span></span></div>
