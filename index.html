@@ -18,8 +18,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23951c0c' stroke='%23d79e4b' d='M1 1h30v30H1z'/%3E%3Ctext x='5' y='25' font-family='Georgia' font-weight='bold' font-size='26' fill='%23ffda85'%3ER%3C/text%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-CegJWZpv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C22KhwHS.css">
+    <script type="module" crossorigin src="./assets/index-COKFbVcb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dh3FY3r9.css">
   </head>
   <body>
     <svg
@@ -103,7 +103,7 @@
       <canvas id="field" aria-label="Rorke’s Drift, first-person barricade defence"></canvas>
       <div id="shade"></div>
       <div id="golden" aria-hidden="true"></div>
-      <div id="damage"></div>
+      <div id="amber" aria-hidden="true"></div>
       <div id="home" hidden>
         <h1 aria-label="Rorke’s Drift">
           <span class="date decorated">Natal <i></i> 22 January 1879</span>
@@ -134,7 +134,7 @@
           id="kids"
           class="kids-switch"
           aria-pressed="false"
-          title="Unlimited ammunition and rapid fire (K)"
+          title="Gentler waves, unlimited ammunition and rapid fire (K)"
         >
           <span>Kids<span class="mode">’ Mode</span></span>
         </button>
@@ -154,14 +154,6 @@
       <div id="hud" hidden>
         <div id="status" role="group" aria-label="Battle status">
           <section id="wall">
-            <div id="vitals" title="Player HP">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path fill="currentColor" stroke="none" d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6Z" />
-              </svg>
-              <span class="label">HP</span>
-              <b id="hp"><span id="hpValue"></span><span class="limit"> / 100</span></b>
-              <div id="hpBar" class="gauge"><i></i></div>
-            </div>
             <div id="barricade" title="Barricade integrity">
               <svg aria-hidden="true"><use href="#sackicon" /></svg>
               <span class="label">Wall</span><b id="health"></b>
@@ -203,6 +195,9 @@
           </section>
         </div>
         <div id="crosshair"><i></i></div>
+        <div id="sip" aria-hidden="true" hidden>
+          <svg><use href="#mug" /></svg>
+        </div>
         <div class="flank" id="west" hidden aria-label="Attack on the left">‹</div>
         <div class="flank" id="east" hidden aria-label="Attack on the right">›</div>
         <div id="notices">
@@ -215,11 +210,10 @@
         </div>
         <div id="controls">
           <div id="powers">
-            <button id="tea" title="Tea Time · Restore 40 HP (T)">
+            <button id="tea" title="Tea Time · Steady aim for 10 seconds (T)">
               <svg aria-hidden="true"><use href="#mug" /></svg>
               <span class="ability">Tea Time</span><b id="teaLevel"></b>
               <span class="gauge"><i></i></span><kbd>T</kbd>
-              <span id="sip" role="status" hidden>Sipping</span>
             </button>
             <button id="valour" title="Victoria Cross · Slow time for 6 seconds (V)">
               <svg aria-hidden="true"><use href="#medal" /></svg>
